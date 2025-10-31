@@ -3,9 +3,11 @@
 A simple desktop DBMS project for managing gym membership plans and members.
 
 ## Features
-- Members: search/list, add, update, delete
-- Membership Plans: search/list, add, update, delete
-- SQLite database auto-initialized on first run (`health_gym.db` in app folder)
+- **Dashboard**: View statistics for members registered this week/month and expired plans
+- **Members**: search/list, add, update, delete
+- **Membership Plans**: search/list, add, update, delete
+- **SQLite database** auto-initialized on first run (`health_gym.db` in app folder)
+- **Pre-loaded Plans**: Annual (12 months, ₹10,000) and Half-Yearly (6 months, ₹5,500)
 
 ## Tech Stack
 - Java 17
@@ -28,9 +30,10 @@ mvn clean package
 java -cp "target/health-gym-manager-1.0.0.jar;target/lib/*" com.gym.App
 ```
 
-## Seed Data (optional)
-- Create a few plans first (e.g., Basic 1m ₹1000, Standard 3m ₹2500, Annual 12m ₹9000).
-- Then add members and assign them to plans.
+## Seed Data
+- Default plans are automatically created:
+  - **Annual**: 12 months, ₹10,000
+  - **Half-Yearly**: 6 months, ₹5,500
 
 ## Project Structure
 ```
@@ -41,9 +44,9 @@ src/
         App.java
         db/Database.java
         model/{Member, MembershipPlan}.java
-        dao/{MemberDao, PlanDao}.java
-        dao/impl/{MemberDaoImpl, PlanDaoImpl}.java
-        ui/{MembersPanel, PlansPanel}.java
+        dao/{MemberDao, PlanDao, StatsDao}.java
+        dao/impl/{MemberDaoImpl, PlanDaoImpl, StatsDaoImpl}.java
+        ui/{DashboardPanel, MembersPanel, PlansPanel}.java
 ```
 
 ## Notes
